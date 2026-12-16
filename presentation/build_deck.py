@@ -156,79 +156,102 @@ def slide_title(c):
     place_svg(c, "2961.svg", 980, 430, 860, 340)
 
 
-def slide_question(c):
+def slide_papers(c):
     new_page(c)
     card(c, MARGIN, 80, W - 2 * MARGIN, H - 160)
     x = MARGIN + 64
-    text(c, "ВОПРОС", "Unb", 20, x, 150, ACCENT, 1.4)
-    text(c, "Прирост одного навыка", "Unb", 54, x, 210)
-    text(c, "и сохранность остальных", "Unb", 54, x, 280)
+    text(c, "ИЗ СТАТЕЙ", "Unb", 20, x, 150, ACCENT, 1.4)
+    text(c, "Один раунд почти", "Unb", 54, x, 210)
+    text(c, "не двигает успех", "Unb", 54, x, 280)
     bullets(
         c,
         [
-            "Цель сравнивается с исходной π0.5 до раундов.",
-            "Остальные навыки в дообучение не попадают.",
-            "Гипотеза снимается, если цель не выросла или остальные сели. Чисел пока нет.",
+            "Наивный fine-tune длинных задач: 41.3 до 7.5.",
+            "Один раунд PAT на LIBERO-Plus: 85.0 до 86.2.",
+            "π0.5 по раундам в другой работе: 66.1, 69.5, 74.1.",
         ],
         x,
         400,
-        900,
+        980,
     )
-    place_svg(c, "12.svg", 1180, 340, 560, 420)
+    text(c, "Это чужие цифры. Своего прогона нет.", "Inter", 22, x, 860, MUTED)
+    place_svg(c, "12.svg", 1220, 380, 500, 360)
 
 
-def slide_round(c):
+def slide_hypothesis(c):
     new_page(c)
-    text(c, "РАУНД", "Unb", 20, MARGIN, 72, ACCENT, 1.4)
-    text(c, "Свои успешные эпизоды", "Unb", 54, MARGIN, 120)
-    titles = ["База", "Свои успехи", "Снова оценка"]
+    text(c, "ГИПОТЕЗА", "Unb", 20, MARGIN, 72, ACCENT, 1.4)
+    text(c, "2–4 раунда на одном навыке", "Unb", 48, MARGIN, 120)
+    titles = ["Один навык", "Труднее старты", "Остальные живы"]
     bodies = [
-        "Исходная π0.5. Считаем целевой навык и короткий список других.",
-        "Политика собирает эпизоды одного навыка. В градиент идут только успешные.",
-        "После дообучения снова считаем цель и навыки, которые не учили.",
+        "Самый слабый BDDL-предикат на LIBERO-10: reach, grasp, open, place, close или turn on.",
+        "Практика из get_sim_state. Сдвиг объекта и qpos 0.1–0.5, дистракторы LIBERO-Plus.",
+        "Прирост на этом навыке и на сквозном LIBERO-10. Другие наборы не сыпятся.",
     ]
-    y = 280
-    h = 680
+    y, h = 250, 730
     inner = W - 2 * MARGIN
     cw = (inner - 2 * GAP) / 3
     for i, (title, body) in enumerate(zip(titles, bodies)):
         x = MARGIN + i * (cw + GAP)
         card(c, x, y, cw, h)
-        text(c, f"0{i + 1}", "Unb", 20, x + 40, y + 48, ACCENT, 1.2)
-        text(c, title, "Unb", 36, x + 40, y + 110)
-        paragraph(c, body, "Inter", 26, x + 40, y + 200, cw - 80, 36)
+        text(c, title, "Unb", 32, x + 40, y + 48)
+        paragraph(c, body, "Inter", 26, x + 40, y + 140, cw - 80, 36)
 
 
-def slide_check(c):
+def slide_protocol(c):
     new_page(c)
-    left_w = 760
+    text(c, "ПРОТОКОЛ", "Unb", 20, MARGIN, 64, ACCENT, 1.4)
+    text(c, "Четыре шага", "Unb", 48, MARGIN, 108)
+    items = [
+        ("Карта", "Прогон π0.5 на LIBERO-10. Первый невыполненный предикат — провал навыка. Берём самый слабый."),
+        ("Практика", "Снапшоты перед навыком на успехах и в демонстрациях. Инструкция — формулировка оркестратора."),
+        ("Раунд 1", "Как PAT: только успешные эпизоды, replay демонстраций LIBERO на половину батча, затем оценка."),
+        ("Раунды 2–4", "Та же модель, старты труднее. По точкам строится кривая раунд и успех."),
+    ]
+    inner = W - 2 * MARGIN
+    cw = (inner - GAP) / 2
+    ch = 360
+    top0 = 230
+    for i, (title, body) in enumerate(items):
+        col, row = i % 2, i // 2
+        x = MARGIN + col * (cw + GAP)
+        y = top0 + row * (ch + GAP)
+        card(c, x, y, cw, ch)
+        text(c, title, "Unb", 32, x + 40, y + 40)
+        paragraph(c, body, "Inter", 24, x + 40, y + 110, cw - 80, 34)
+
+
+def slide_compare(c):
+    new_page(c)
+    left_w = 860
     right_w = W - 2 * MARGIN - GAP - left_w
     y, h = 80, H - 160
     card(c, MARGIN, y, left_w, h)
     card(c, MARGIN + left_w + GAP, y, right_w, h)
-    text(c, "МЕТРИКА", "Unb", 20, MARGIN + 48, 150, ACCENT, 1.4)
-    text(c, "S = Nok / N", "Unb", 48, MARGIN + 48, 220)
-    paragraph(
-        c,
-        "Две доли на общих стартах: целевой навык и остальные. Считаются до раундов и после последнего законченного. Пороги называются до запуска.",
-        "Inter",
-        26,
-        MARGIN + 48,
-        340,
-        left_w - 96,
-        36,
-    )
-    rx = MARGIN + left_w + GAP + 48
-    text(c, "НЕ ЗАФИКСИРОВАНО", "Unb", 20, rx, 150, ACCENT, 1.4)
+    text(c, "ТРИ УСЛОВИЯ", "Unb", 20, MARGIN + 48, 140, ACCENT, 1.4)
+    text(c, "Те же шаги", "Unb", 44, MARGIN + 48, 190)
+    text(c, "и те же GPU-часы", "Unb", 44, MARGIN + 48, 250)
     bullets(
         c,
         [
-            "Какой навык и какая среда.",
-            "Сколько раундов и что считать успехом эпизода.",
-            "Какие навыки держать в контроле и влезет ли дообучение в спринт.",
+            "pi05_libero без дообучения.",
+            "PAT, один раунд.",
+            "Self-bootstrapping на 2–4 раунда.",
+        ],
+        MARGIN + 48,
+        360,
+        left_w - 96,
+    )
+    rx = MARGIN + left_w + GAP + 48
+    text(c, "НА ЧТО СМОТРЕТЬ", "Unb", 20, rx, 140, ACCENT, 1.4)
+    bullets(
+        c,
+        [
+            "Успех навыка из восстановленных состояний: 50 стартов на снапшот.",
+            "Goal-replacement из LIBERO-Plus: в инструкции меняется целевой объект.",
         ],
         rx,
-        240,
+        220,
         right_w - 96,
     )
 
@@ -261,9 +284,10 @@ def slide_team(c):
 def main():
     c = canvas.Canvas(str(OUT), pagesize=(W, H))
     c.setTitle("САПФИР, стол 02. Тюнинг π0.5 под один навык")
-    for i, slide in enumerate((slide_title, slide_question, slide_round, slide_check, slide_team)):
+    slides = (slide_title, slide_papers, slide_hypothesis, slide_protocol, slide_compare, slide_team)
+    for i, slide in enumerate(slides):
         slide(c)
-        if i < 4:
+        if i < len(slides) - 1:
             c.showPage()
     c.save()
     print(OUT)
