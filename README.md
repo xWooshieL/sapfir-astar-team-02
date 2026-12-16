@@ -38,7 +38,7 @@ cd article
 .\build.ps1
 ```
 
-Получается `article/тезисы.pdf`.
+Получается `article/тезисы.pdf`: черновик темы № 31, среда POGEMA, две гипотезы. Своего CSR в файле нет.
 
 Официальный англоязычный шаблон САПФИР для Overleaf лежит в `materials/SAPFIR_Paper_Overleaf.zip`. Его загружают целиком: New Project, Upload Project. В `main.tex` текст из `\placeholder{...}` заменяется своим, команда `\placeholder` убирается. Для шаблона хватает pdfLaTeX.
 
