@@ -57,8 +57,8 @@
 
 <section class="slide on">
   <div class="kicker" style="position:absolute;left:96px;top:176px">САПФИР &nbsp;/&nbsp; СТОЛ 02 &nbsp;/&nbsp; ЗАГЛУШКА</div>
-  <h1 style="position:absolute;left:96px;top:220px;width:1700px">Координация агентов<br>при ограниченном обмене</h1>
-  <div class="muted" style="position:absolute;left:96px;top:450px;font-size:28px">Тема 31. Структурированный обмен намерениями и ограничениями</div>
+  <h1 style="position:absolute;left:96px;top:220px;width:1700px">Тюнинг π0.5<br>под один навык</h1>
+  <div class="muted" style="position:absolute;left:96px;top:450px;font-size:28px">Тема 03. Многораундовый self-bootstrapping</div>
   <div style="position:absolute;left:96px;top:508px;font-size:24px">Новицкий Никита, Борисов Никита, Емельянов Илья, Пятков Сергей, Лазарева Любовь</div>
   <div class="arts">
     <div class="art"><img src="illustrations/2955.svg" alt="Горизонтальная иллюстрация 2955"></div>
@@ -88,24 +88,24 @@
 <section class="slide">
   <h2 style="position:absolute;left:96px;top:64px">Вопрос</h2>
   <div class="card q">
-    <b>Улучшает ли структурированный обмен намерениями и ограничениями успешность совместных действий?</b>
-    <p>Небольшая интерактивная среда. Карточка темы № 31.</p>
+    <b>Даёт ли самообучение π0.5 на своих успешных эпизодах прирост одного навыка, и сохраняются ли остальные?</b>
+    <p>Несколько раундов. Карточка темы № 03.</p>
   </div>
   <div class="three">
-    <div class="card bit"><b>Сравнение</b><p>Поля «намерение» и «ограничение» против тех же агентов без обмена.</p></div>
-    <div class="card bit"><b>Ответ</b><p>Доля эпизодов, в которых совместное действие удалось.</p></div>
-    <div class="card bit"><b>Что снимет гипотезу</b><p>Доля не выше, чем без обмена. Чисел пока нет.</p></div>
+    <div class="card bit"><b>Прирост</b><p>Доля успеха целевого навыка после раундов против исходной π0.5.</p></div>
+    <div class="card bit"><b>Сохранность</b><p>Навыки вне обучения в градиент не идут. Их доля успеха не должна просесть.</p></div>
+    <div class="card bit"><b>Что снимет гипотезу</b><p>Цель не выросла. Либо выросла, а остальные просели. Чисел пока нет.</p></div>
   </div>
   <div class="foot">САПФИР &nbsp;/&nbsp; стол 02 &nbsp;/&nbsp; заглушка</div>
 </section>
 
 <section class="slide">
-  <h2 style="position:absolute;left:96px;top:64px">Три режима</h2>
-  <div class="muted" style="position:absolute;left:96px;top:168px;font-size:24px">Одна среда, один бюджет шагов. Меняется только сообщение.</div>
+  <h2 style="position:absolute;left:96px;top:64px">Раунд</h2>
+  <div class="muted" style="position:absolute;left:96px;top:168px;font-size:24px">Один навык. В обучение следующего круга идут только свои успехи.</div>
   <div class="three tall">
-    <div class="card bit"><div class="num">01</div><b>Без обмена</b><p>Контроль из карточки. Агенты действуют только по своим наблюдениям.</p></div>
-    <div class="card bit"><div class="num">02</div><b>Намерение и ограничение</b><p>То, что проверяем. Короткое сообщение из двух заранее заданных полей.</p></div>
-    <div class="card bit"><div class="num">03</div><b>Сырой канал</b><p>Запас. Та же длина, без этих полей. В карточке не задан, включается только с экспертом.</p></div>
+    <div class="card bit"><div class="num">01</div><b>База</b><p>Исходная π0.5. Оценка цели и короткого списка других навыков до дообучения.</p></div>
+    <div class="card bit"><div class="num">02</div><b>Свои успехи</b><p>Политика собирает эпизоды выбранного навыка. Неуспешные в градиент не попадают.</p></div>
+    <div class="card bit"><div class="num">03</div><b>Снова оценка</b><p>После дообучения считаются и целевой навык, и те, что в обучение не клали.</p></div>
   </div>
   <div class="foot">САПФИР &nbsp;/&nbsp; стол 02 &nbsp;/&nbsp; заглушка</div>
 </section>
@@ -116,16 +116,16 @@
     <div class="card pad">
       <div class="label">Метрика до прогона</div>
       <div class="formula">S = Nok / N</div>
-      <p class="muted" style="font-size:24px;line-height:1.35;margin:0">N — общие старты. Nok — сколько совместных эпизодов удалось. Порог разницы называется до запуска.</p>
+      <p class="muted" style="font-size:24px;line-height:1.35;margin:0">Две доли: целевой навык и остальные. Считаются на общих стартах до и после раундов. Пороги называются до запуска.</p>
     </div>
     <div class="card pad">
       <div class="label">Ещё не зафиксировано</div>
-      <p style="font-size:26px;line-height:1.55;margin:28px 0 0">Среда<br>Число агентов и горизонт<br>Алфавит двух полей<br>Порог и сам прогон</p>
+      <p style="font-size:26px;line-height:1.55;margin:28px 0 0">Навык и среда<br>Число раундов<br>Правило успеха эпизода<br>Доступ к весам и сам прогон</p>
     </div>
   </div>
   <div class="sprints">
-    <div class="card sprint"><b>Спринт 1</b><span>80 минут. Среда, два режима, метрика. Разделы 1–5 английской статьи.</span></div>
-    <div class="card sprint"><b>Спринт 2</b><span>70 минут. Прогон. Таблица доли успеха или явная пометка, что прогон не закончен.</span></div>
+    <div class="card sprint"><b>Спринт 1</b><span>80 минут. Навык, раунды, две метрики. Разделы 1–5 английской статьи.</span></div>
+    <div class="card sprint"><b>Спринт 2</b><span>70 минут. База и столько раундов, сколько успеется. Или явная пометка, что прогон не закончен.</span></div>
     <div class="card sprint"><b>Спринт 3</b><span>70 минут. Аннотация, вывод, источники и 3 слайда защиты.</span></div>
   </div>
   <div class="foot">САПФИР &nbsp;/&nbsp; стол 02 &nbsp;/&nbsp; заглушка</div>
@@ -136,16 +136,16 @@
   <div class="split low">
     <div class="card pad">
       <b style="font-size:28px">Уже есть в карточке</b>
-      <p style="font-size:24px;line-height:1.5">Стол 02, тема № 31.<br>Вопрос про обмен намерением и ограничением.<br>Критерий — успех совместного действия.<br>Контроль — агенты без обмена.</p>
+      <p style="font-size:24px;line-height:1.5">Стол 02, тема № 03.<br>π0.5, один навык, несколько раундов.<br>Учиться на своих успешных эпизодах.<br>Смотреть и прирост, и остальные навыки.</p>
     </div>
     <div class="card pad">
       <b style="font-size:28px">Согласуем с экспертом</b>
-      <p style="font-size:24px;line-height:1.5">Имя среды и число агентов.<br>Бюджет сообщения и порог.<br>Нужен ли сырой канал той же длины.<br>Остаёмся ли на теме № 31.</p>
+      <p style="font-size:24px;line-height:1.5">Какой навык и какая среда.<br>Сколько раундов и что считать успехом.<br>Влезет ли дообучение в спринт.<br>Какие навыки держать в контроле.</p>
     </div>
   </div>
   <div class="card alt">
-    <div class="label">Запасная тема № 03</div>
-    <p>Тюнинг π0.5 под один навык: прирост от самообучения на удачных эпизодах и сохранность остальных навыков.</p>
+    <div class="label">Рекомендуемая карточка № 31 не выбрана</div>
+    <p>Обмен намерениями и ограничениями. К тюнингу π0.5 не относится.</p>
   </div>
   <div class="foot">САПФИР &nbsp;/&nbsp; стол 02 &nbsp;/&nbsp; заглушка</div>
 </section>
