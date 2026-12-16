@@ -1,0 +1,287 @@
+% !BIB program = none
+% Черновик стола 02, САПФИР. Вёрстка как у article/reference/тезисы.pdf.
+% Чисел эксперимента нет: карточка темы их не содержит, прогон не сделан.
+\documentclass[%
+  aps,pre,
+  superscriptaddress,
+  longbibliography,nofootinbib,
+  showkeys,
+  amsmath,amssymb,floatfix
+]{revtex4-2}
+
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{cmap}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{mathptmx}
+\renewcommand{\rmdefault}{cmr}
+\DeclareMathSizes{10}{9}{6.5}{5}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\tikzset{
+  >={Latex[length=2mm,width=1.5mm]},
+  block/.style={rectangle, draw=black, thick, rounded corners=2pt,
+                minimum height=9mm, align=center, font=\small,
+                inner sep=3pt},
+}
+
+\usepackage[colorlinks=false,
+            linkbordercolor={0 0 1},
+            citebordercolor={0 1 0},
+            urlbordercolor={0 1 1},
+            pdfborder={0 0 1}]{hyperref}
+\setcitestyle{numbers,square,sort&compress}
+
+\usepackage{fancyhdr}
+\newcommand{\confbanner}{%
+  \itshape\footnotesize
+  AI-интенсив САПФИР \guillemotleft Как писать A*\guillemotright,
+  стол 02, 16--17 декабря 2026}
+\fancypagestyle{withbanner}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\confbanner}%
+  \fancyfoot[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{withbanner}
+
+\providecommand{\Real}{\mathbb{R}}
+\newcommand{\eqlab}[1]{\label{eq:#1}}
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\Eqref}[1]{уравн.~\eqref{eq:#1}}
+\newcommand{\Figref}[1]{РИС.~\ref{fig:#1}}
+
+\newcounter{musecct}
+\renewcommand{\themusecct}{\Roman{musecct}}
+\makeatletter
+\newcommand{\sect}[2]{%
+  \par\addvspace{1.0\baselineskip}%
+  \refstepcounter{musecct}%
+  \begingroup
+    \centering
+    \normalsize\bfseries
+    \MakeUppercase{#1}%
+    \par
+  \endgroup
+  \seclab{#2}%
+  \nopagebreak
+  \addvspace{0.5\baselineskip}%
+  \@afterindentfalse\@afterheading
+  \ignorespaces}
+\makeatother
+
+\renewcommand{\thetable}{\arabic{table}}
+\addto\captionsrussian{%
+  \renewcommand{\figurename}{РИС.}%
+  \renewcommand{\tablename}{ТАБЛ.}%
+}
+
+\makeatletter
+\renewcommand{\@keys@name}{{\small\bfseries Ключевые слова:}\space}
+\makeatother
+
+\providecommand{\firstname}[1]{#1}
+\providecommand{\surname}[1]{#1}
+\makeatletter
+\renewcommand{\andname}{}
+\def\@listand{\@ifnum{\@tempcnta=\tw@}{,\space}{}}
+\makeatother
+
+\begin{document}
+\selectlanguage{russian}
+
+\keywords{мультиагентные системы, ограниченная коммуникация,
+          намерение, ограничение, совместное действие}
+
+\title{\MakeUppercase{Координация автономных агентов при ограниченном
+       обмене информацией}}
+
+\author{\firstname{Н.~И.}~\surname{Новицкий}}
+\email{n.novitskiy@edu.centraluniversity.ru}
+\affiliation{\textit{АНО Центральный Университет}}
+
+\author{\firstname{Н.~С.}~\surname{Борисов}}
+\email{n.borisov@edu.centraluniversity.ru}
+\affiliation{\textit{АНО Центральный Университет}}
+
+\author{\firstname{И.}~\surname{Емельянов}}
+\affiliation{\textit{АНО Центральный Университет}}
+
+\author{\firstname{С.}~\surname{Пятков}}
+\affiliation{\textit{АНО Центральный Университет}}
+
+\author{\firstname{Л.}~\surname{Лазарева}}
+\affiliation{\textit{АНО Центральный Университет}}
+
+\begin{abstract}
+\textbf{Аннотация.}\space
+Заготовка проекта для AI-интенсива САПФИР, стол~02, рекомендуемая
+тема №~31. Карточка темы предлагает проверить, повышает ли
+структурированный обмен намерениями и ограничениями успешность
+совместных действий в небольшой интерактивной среде.
+В тексте зафиксированы вопрос, два режима сравнения и основная
+метрика. Имя среды, порог и численный результат не приводятся:
+их нет в карточке, а прогон на момент черновика не выполнен.
+Отрицательный или незавершённый результат для формата интенсива
+допустим и должен быть подписан отдельно от плана.
+\end{abstract}
+
+\maketitle
+\thispagestyle{withbanner}
+
+\sect{Карточка и вопрос}{card}
+%
+Тема закреплена за столом~02, эксперт~--- Староверов~А.~В.,
+направление карточки~--- управление агентами в интерактивных
+средах. Рекомендуемая формулировка №~31 состоит из одного
+проверяемого предложения: улучшает ли структурированный обмен
+намерениями и ограничениями успешность совместных действий в
+небольшой интерактивной среде. Отсюда следует вопрос, на который
+стол может ответить за спринт второго дня. Пусть агенты действуют
+по шагам в одной и той же среде. В одном режиме каждый может
+передать партнёру короткое сообщение из двух полей, намерения и
+ограничения. В контроле это сообщение не передаётся. Ответ~---
+изменилась ли доля эпизодов, в которых совместное действие
+засчитано успешным.
+
+Название темы добавляет условие, которого нет в глаголе
+\guillemotleft проверить\guillemotright: обмен ограничен. Сравнение
+строится при коротком канале, а не при полном разделении
+наблюдений. Карточка не называет среду, число агентов, длину
+сообщения и порог. Полная постановка, по тексту раздачи, лежит
+в архиве организаторов по номеру темы; в стартовых файлах стола
+этого архива нет. Пока эксперт не зафиксировал недостающие
+параметры, они не подменяются правдоподобными значениями.
+
+\sect{Гипотеза и три режима}{hypothesis}
+%
+Ожидание, прямо читаемое из карточки: структурированный обмен
+повышает успешность совместного действия относительно отсутствия
+обмена. Наблюдение, которое снимает это ожидание: доля успеха в
+режиме структуры не выше контроля.
+
+Имеет смысл держать рядом третий режим, хотя карточка его не
+требует. Канал той же длины без полей \guillemotleft
+намерение\guillemotright\ и \guillemotleft ограничение\guillemotright\
+отделяет пользу схемы от пользы любых переданных бит. Если сырой
+канал догоняет структуру, ответ на вопрос карточки сужается:
+помогает связь, а не выбранные поля. Этот режим включается только
+после согласия эксперта. На \Figref{channels} он показан как
+запасное плечо, не как уже проведённое условие.
+
+\par\addvspace{2pt}
+{\centering
+\refstepcounter{figure}\figlab{channels}%
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}
+  \node[block, minimum width=34mm] (a) at (0,0) {без обмена};
+  \node[block, minimum width=38mm] (b) at (4.7,0) {сырой канал\\той же длины};
+  \node[block, minimum width=38mm] (c) at (9.6,0) {намерение\\и ограничение};
+  \draw[thick] (a.south) -- ++(0,-0.35);
+  \draw[thick] (b.south) -- ++(0,-0.35);
+  \draw[thick] (c.south) -- ++(0,-0.35);
+  \node[font=\footnotesize, align=center] at (0,-1.15) {совместное\\действие};
+  \node[font=\footnotesize, align=center] at (4.7,-1.15) {совместное\\действие};
+  \node[font=\footnotesize, align=center] at (9.6,-1.15) {совместное\\действие};
+\end{tikzpicture}}\par
+\vspace{2pt}
+\footnotesize
+\figurename~\thefigure.
+Три режима одного эпизода. Левый~--- контроль из карточки.
+Правый~--- проверяемый обмен. Средний~--- запасное сравнение
+равного бюджета, в карточке не задано.\par}
+\addvspace{4pt}
+
+Пусть $N$~--- число эпизодов с общими начальными состояниями,
+$N_{\mathrm{ok}}$~--- сколько из них закончились успешным
+совместным действием. Основная метрика
+\begin{equation}
+S = N_{\mathrm{ok}} / N.
+\eqlab{success}
+\end{equation}
+Сравниваются $S_{\mathrm{struct}}$ и $S_{\mathrm{none}}$.
+Порог $\Delta$, при котором гипотеза считается поддержанной,
+назначается до прогона. В этом черновике $\Delta$ не выбран,
+поэтому \Eqref{success} задаёт величину, а не результат.
+
+\sect{Что уже известно рядом}{related}
+%
+Близкие работы показывают, что канал между агентами вообще может
+быть полезен, и не отвечают на узкий вопрос карточки.
+Дифференцируемый протокол DIAL и дискретная связь
+RIAL~\cite{Foerster2016} учат сообщение вместе с политикой;
+форма сообщения не обязана быть парой
+\guillemotleft намерение, ограничение\guillemotright.
+CommNet~\cite{Sukhbaatar2016} усредняет непрерывные сообщения.
+MADDPG~\cite{Lowe2017} разделяет централизованное обучение и
+децентрализованное исполнение, но не разбирает короткое
+типизированное сообщение. Кооперативные протоколы, которые
+возникают сами~\cite{Lazaridou2017}, тоже оставляют схему
+сообщения свободной. Разрыв, который закрывает тема №~31, лежит
+между этими результатами и одной конкретной проверкой: фиксированные
+поля, короткий канал, критерий~--- успех совместного эпизода.
+
+Роль модели внутри метода~--- выбрать действие и, в режиме
+структуры, заполнить два поля. Генеративная модель, если она
+помогает писать текст или каркас кода, вкладом не является;
+ссылки и прогон сверяются отдельно. Это требование гайда
+интенсива, а не свойство темы.
+
+\sect{Что ещё не зафиксировано}{open}
+%
+Среда, число агентов, горизонт эпизода, алфавит двух полей,
+бюджет обучения и порог $\Delta$ согласуются с экспертом до
+запуска. Код, зерно генератора и таблица исходов по эпизодам
+сохраняются, чтобы прогон можно было повторить. Если спринт
+закончится раньше таблицы, в статью ставится пометка, что
+проверка не завершена, а не оценка $S$.
+
+Запасная тема того же стола, №~03, про другое. Она предлагает
+несколько раундов самообучения политики $\pi_{0.5}$ на собственных
+успешных эпизодах одного навыка и проверку, сохраняются ли
+остальные навыки. К обмену намерениями это предложение не
+относится. Рекомендуемой на карточке стоит тема №~31; №~03
+остаётся заменой, если эксперт и стол выберут её вместо
+координации.
+
+\begin{thebibliography}{9}
+\bibitem{Foerster2016}
+\textit{Foerster J., Assael Y.~M., de Freitas N., Whiteson S.}
+Learning to Communicate with Deep Multi-Agent Reinforcement
+Learning // Advances in Neural Information Processing Systems.
+--- 2016.
+
+\bibitem{Sukhbaatar2016}
+\textit{Sukhbaatar S., Szlam A., Fergus R.}
+Learning Multiagent Communication with Backpropagation //
+Advances in Neural Information Processing Systems. --- 2016.
+
+\bibitem{Lowe2017}
+\textit{Lowe R., Wu Y., Tamar A., Harb J., Abbeel P., Mordatch I.}
+Multi-Agent Actor-Critic for Mixed Cooperative-Competitive
+Environments // Advances in Neural Information Processing
+Systems. --- 2017.
+
+\bibitem{Lazaridou2017}
+\textit{Lazaridou A., Peysakhovich A., Baroni M.}
+Multi-Agent Cooperation and the Emergence of (Natural) Language
+// International Conference on Learning Representations. --- 2017.
+\end{thebibliography}
+
+\end{document}
